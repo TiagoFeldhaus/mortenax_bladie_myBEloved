@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* ================= LOGIN / CADASTRO - CENTRALIZADO ================= */
+body.login-page {
+  background: linear-gradient(135deg, #bd6565, #fe88c3);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-container {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(189, 101, 101, 0.35);
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid #fe88c3;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #bd6565;
+  font-size: 28px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: bold;
+  color: #bd6565;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #f0c0c0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+input:focus {
+  border-color: #fe88c3;
+  outline: none;
+  box-shadow: 0 0 10px rgba(254, 136, 195, 0.4);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: linear-gradient(135deg, #fe88c3, #bd6565);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(254, 136, 195, 0.45);
+}
+
+.toggle-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #bd6565;
+  font-size: 15px;
+}
+
+.toggle-text a {
+  color: #fe88c3;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.toggle-text a:hover {
+  color: #bd6565;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================= DASHBOARD ================= */
+body.dashboard-page {
+  background: #f8f0f3;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #bd6565, #a14e4e);
+  color: white;
+  transition: all 0.4s;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 65px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar-header h2 {
+  font-size: 22px;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.sidebar.collapsed .sidebar-header h2 {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Menu */
+.menu li {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu li:hover {
+  background: rgba(254, 136, 195, 0.3);
+}
+
+.menu li.active {
+  background: #fe88c3;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.top-bar {
+  background: white;
+  padding: 18px 25px;
+  border-bottom: 2px solid #f0c0c0;
+  box-shadow: 0 2px 10px rgba(189, 101, 101, 0.1);
+}
+
+.folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 25px;
+}
+
+.folder {
+  background: white;
+  border: 2px solid #fe88c3;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(189, 101, 101, 0.1);
+}
+
+.folder:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(254, 136, 195, 0.25);
+}
+
+.folder span {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.folder h3 {
+  color: #bd6565;
+  font-size: 15.5px;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 768px) {
+  body.login-page {
+    padding: 15px;
+  }
+
+  .login-container {
+    padding: 35px 25px;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.25);
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .folders-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}

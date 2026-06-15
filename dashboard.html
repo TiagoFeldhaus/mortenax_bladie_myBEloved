@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Canvas - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Meu Canvas</h2>
+        <button class="toggle-btn" id="toggleBtn">☰</button>
+      </div>
+      
+      <ul class="menu">
+        <li onclick="goToHome()" class="active"><span>🏠</span> Início</li>
+        <li onclick="alert('Em breve...')"><span>📁</span> Meus Arquivos</li>
+        <li onclick="alert('Em breve...')"><span>🎥</span> Vídeos</li>
+        <li onclick="alert('Em breve...')"><span>🖼️</span> Imagens</li>
+        <li onclick="showSettings()"><span>⚙️</span> Configurações</li>
+        <li onclick="logout()"><span>👤</span> Minha Conta</li>
+      </ul>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+      <header class="top-bar">
+        <h1 id="pageTitle">Início</h1>
+      </header>
+
+      <div class="content-area" id="homeContent">
+        <h2>Bem-vindo de volta, <span id="usernameDisplay"></span>!</h2>
+        
+        <div class="folders-grid" id="foldersGrid">
+          <!-- Pastas serão inseridas via JavaScript -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DE PASTA ==================== -->
+  <div id="folderModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalFolderTitle">Nome da Pasta</h2>
+        <button class="close-modal" onclick="closeFolderModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Upload de imagens -->
+        <div class="upload-area">
+          <label for="imageUpload" class="upload-btn">
+            📤 Adicionar Imagens
+          </label>
+          <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
+        </div>
+
+        <!-- Grid de imagens -->
+        <div class="images-grid" id="imagesGrid">
+          <!-- Imagens carregadas via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
