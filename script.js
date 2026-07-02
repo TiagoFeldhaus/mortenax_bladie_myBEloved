@@ -4,7 +4,6 @@ const isDashboardPage = document.getElementById('foldersGrid') !== null;
 
 // ===================== LOGIN / CADASTRO =====================
 if (isLoginPage) {
-    // ... (seu código de login/cadastro permanece igual)
     const loginForm = document.getElementById('loginForm');
     const registerForm = document.getElementById('registerForm');
     const toggleLink = document.getElementById('toggleLink');
@@ -39,20 +38,11 @@ if (isLoginPage) {
         const password = document.getElementById('regPassword').value;
         const confirmPassword = document.getElementById('regConfirmPassword').value;
 
-        if (password !== confirmPassword) {
-            alert('❌ As senhas não coincidem!');
-            return;
-        }
-        if (password.length < 4) {
-            alert('❌ A senha deve ter pelo menos 4 caracteres!');
-            return;
-        }
+        if (password !== confirmPassword) return alert('❌ As senhas não coincidem!');
+        if (password.length < 4) return alert('❌ A senha deve ter pelo menos 4 caracteres!');
 
         let users = JSON.parse(localStorage.getItem('users')) || [];
-        if (users.some(user => user.username === username)) {
-            alert('❌ Este usuário já está cadastrado!');
-            return;
-        }
+        if (users.some(user => user.username === username)) return alert('❌ Este usuário já está cadastrado!');
 
         users.push({ username, email, password });
         localStorage.setItem('users', JSON.stringify(users));
@@ -92,222 +82,195 @@ if (isDashboardPage) {
     const currentUser = localStorage.getItem('usuario') || "Usuário";
     document.getElementById('usernameDisplay').textContent = currentUser;
 
+    const userFoldersKey = `folders_${currentUser}`;
+
     // Toggle Sidebar
     const sidebar = document.getElementById('sidebar');
     const toggleBtn = document.getElementById('toggleBtn');
     toggleBtn.addEventListener('click', () => sidebar.classList.toggle('collapsed'));
 
-    // ========== PASTAS POR USUÁRIO ==========
-    const foldersKey = `folders_${currentUser}`;
-
-    let folders = JSON.parse(localStorage.getItem(foldersKey)) || [
+    // Dados - pastas e imagens salvas SOMENTE para esta conta
+    let folders = JSON.parse(localStorage.getItem(userFoldersKey)) || [
         { id: 1, name: "Fotos Pessoais", icon: "📷", files: [] },
-        { id: 2, name: "Vídeos de Viagem", icon: "🎥", files: [] },
+        { id: 2, name: "Vídeos", icon: "🎥", files: [] },
         { id: 3, name: "Projetos", icon: "📁", files: [] }
     ];
 
-    function saveFolders() {
-        localStorage.setItem(foldersKey, JSON.stringify(folders));
-    }
+    let currentFolderId = null;
 
+    // ==================== RENDERIZAÇÃO ====================
     function renderFolders() {
         const grid = document.getElementById('foldersGrid');
         grid.innerHTML = '';
 
         folders.forEach(folder => {
-            const fileCount = folder.files ? folder.files.length : 0;
             const div = document.createElement('div');
             div.className = 'folder';
             div.innerHTML = `
                 <span>${folder.icon}</span>
                 <h3>${folder.name}</h3>
-                <small style="color:#bd6565; font-size:12px; margin-top:6px; display:block;">
-                    ${fileCount} arquivo${fileCount !== 1 ? 's' : ''}
-                </small>
+                <small>${folder.files.length} arquivo${folder.files.length !== 1 ? 's' : ''}</small>
             `;
             div.onclick = () => openFolder(folder.id);
             grid.appendChild(div);
         });
-    }
 
-    // ========== MODAL DE PASTA ==========
-    let currentFolderId = null;
+        localStorage.setItem(userFoldersKey, JSON.stringify(folders));
+    }
 
     function openFolder(id) {
         currentFolderId = id;
         const folder = folders.find(f => f.id === id);
         if (!folder) return;
 
-        document.getElementById('modalFolderTitle').textContent = folder.name;
-        document.getElementById('folderModal').classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = folder.name;
+        document.getElementById('homeContent').classList.add('hidden');
+        document.getElementById('folderContent').classList.remove('hidden');
 
-        renderImagesInModal(folder);
-        setupImageUploadListener();
+        renderFiles(folder);
     }
 
-    function closeFolderModal() {
-        document.getElementById('folderModal').classList.add('hidden');
-        renderFolders();
-    }
-
-    // ========== RENDERIZAÇÃO DE IMAGENS ==========
-    function renderImagesInModal(folder) {
-        const container = document.getElementById('imagesGrid');
+    function renderFiles(folder) {
+        const container = document.getElementById('filesContainer');
         container.innerHTML = '';
 
-        if (!folder.files || folder.files.length === 0) {
-            container.innerHTML = `
-                <div style="text-align:center; padding:50px 20px; color:#888;">
-                    <span style="font-size:48px;">🖼️</span>
-                    <p style="margin-top:15px;">Nenhuma imagem nesta pasta ainda.</p>
-                    <p style="font-size:13px;">Clique em "Adicionar Imagens" acima.</p>
-                </div>
-            `;
+        if (folder.files.length === 0) {
+            container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px;">Nenhuma imagem ainda.<br>Clique no botão acima para adicionar.</p>`;
             return;
         }
 
-        folder.files.forEach(file => {
-            const div = document.createElement('div');
-            div.className = 'image-item';
-            div.innerHTML = `
-                <img src="${file.data}" alt="${file.name}">
-                <div class="image-actions">
-                    <button class="download-btn" title="Baixar imagem">⬇️</button>
-                    <button class="delete-btn" title="Excluir imagem">🗑️</button>
-                </div>
-            `;
+        folder.files.forEach((file) => {
+    const div = document.createElement('div');
+    div.className = 'file-item';
+    div.innerHTML = `
+        <img src="${file.data}" alt="${file.name}">
+        <p>${file.name}</p>
+        <button class="rename-btn" title="Renomear imagem">✏️</button>
+        <button class="delete-btn" title="Apagar imagem">🗑️</button>
+    `;
+    // Clique na imagem abre o modal (não nos botões de ação)
+    div.onclick = (e) => {
+        if (!e.target.classList.contains('delete-btn') && !e.target.classList.contains('rename-btn')) {
+            showImageModal(file.data, file.name);
+        }
+    };
+    container.appendChild(div);
 
-            // Clique na imagem → Visualização em modal
-            div.querySelector('img').onclick = (e) => {
-                e.stopImmediatePropagation();
-                showFullImageModal(file.data, file.name);
-            };
+    // Botão de Renomear
+    const renameBtn = div.querySelector('.rename-btn');
+    renameBtn.onclick = (e) => {
+        e.stopPropagation();
+        const newName = prompt('✏️ Digite o novo nome da imagem:', file.name);
+        if (newName && newName.trim() !== '') {
+            file.name = newName.trim();
+            renderFiles(folder);
+            localStorage.setItem(userFoldersKey, JSON.stringify(folders));
+        }
+    };
 
-            // Download
-            div.querySelector('.download-btn').onclick = (e) => {
-                e.stopImmediatePropagation();
-                downloadImage(file.data, file.name);
-            };
-
-            // Deletar
-            div.querySelector('.delete-btn').onclick = (e) => {
-                e.stopImmediatePropagation();
-                deleteImageFromFolder(folder.id, file.id);
-            };
-
-            container.appendChild(div);
-        });
+    // Botão de apagar
+    const deleteBtn = div.querySelector('.delete-btn');
+    deleteBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (confirm(`🗑️ Deseja apagar a imagem "${file.name}"?\n\nEsta ação não pode ser desfeita.`)) {
+            folder.files = folder.files.filter(f => f.id !== file.id);
+            renderFiles(folder);
+            localStorage.setItem(userFoldersKey, JSON.stringify(folders));
+        }
+    };
+});
     }
 
-    // ========== UPLOAD DE IMAGENS ==========
-    function setupImageUploadListener() {
-        const input = document.getElementById('imageUpload');
-        input.onchange = null; // remove listener anterior
-
-        input.onchange = function() {
-            if (!input.files.length) return;
-
-            const folder = folders.find(f => f.id === currentFolderId);
-            if (!folder) return;
-            if (!folder.files) folder.files = [];
-
-            const filesArray = Array.from(input.files);
-            let processed = 0;
-            const total = filesArray.length;
-
-            filesArray.forEach(file => {
-                if (!file.type.startsWith('image/')) {
-                    alert(`⚠️ ${file.name} não é uma imagem!`);
-                    processed++;
-                    if (processed === total) input.value = '';
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    const newImage = {
-                        id: Date.now() + Math.floor(Math.random() * 99999),
-                        name: file.name,
-                        type: 'image',
-                        data: ev.target.result
-                    };
-
-                    folder.files.push(newImage);
-                    processed++;
-
-                    if (processed === total) {
-                        saveFolders();
-                        renderImagesInModal(folder);
-                        renderFolders();
-                        input.value = '';
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
-        };
-    }
-
-    // ========== VISUALIZAÇÃO EM MODAL (melhor que nova aba) ==========
-    function showFullImageModal(dataUrl, fileName) {
-        let modal = document.getElementById('fullImageModal');
+    // Modal de Visualização
+    function showImageModal(src, name) {
+        let modal = document.getElementById('imageModal');
         if (!modal) {
             modal = document.createElement('div');
-            modal.id = 'fullImageModal';
-            modal.style.cssText = `
-                position:fixed; top:0; left:0; width:100%; height:100%; 
-                background:rgba(0,0,0,0.95); display:flex; align-items:center; 
-                justify-content:center; z-index:10000; display:none;
-            `;
+            modal.id = 'imageModal';
+            modal.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:flex; align-items:center; justify-content:center; z-index:1000;`;
             modal.innerHTML = `
-                <div style="position:relative; max-width:95%; max-height:95%;">
-                    <button id="closeFullModal" style="position:absolute; top:-15px; right:-15px; background:#fff; color:#000; border:none; border-radius:50%; width:40px; height:40px; font-size:20px; cursor:pointer;">✕</button>
-                    <img id="fullImage" style="max-width:100%; max-height:95vh; border-radius:12px; box-shadow:0 0 50px rgba(0,0,0,0.8);">
-                    <p id="fullImageName" style="text-align:center; color:#ddd; margin-top:10px;"></p>
+                <div class="modal-content" style="max-width:90%; max-height:90%; text-align:center; background:#222; padding:20px; border-radius:12px;">
+                    <span class="close-modal" style="float:right; font-size:30px; cursor:pointer;">×</span>
+                    <h3 id="modalImageName"></h3>
+                    <img id="modalImage" src="" alt="" style="max-width:100%; max-height:70vh; border-radius:8px;">
                 </div>
             `;
             document.body.appendChild(modal);
 
-            modal.querySelector('#closeFullModal').onclick = () => modal.style.display = 'none';
-            modal.onclick = (e) => {
-                if (e.target === modal) modal.style.display = 'none';
-            };
+            modal.querySelector('.close-modal').onclick = () => modal.remove();
+            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
         }
 
-        document.getElementById('fullImage').src = dataUrl;
-        document.getElementById('fullImageName').textContent = fileName;
+        document.getElementById('modalImageName').textContent = name;
+        document.getElementById('modalImage').src = src;
         modal.style.display = 'flex';
     }
 
-    // ========== DOWNLOAD DA IMAGEM ==========
-    function downloadImage(dataUrl, fileName) {
-        const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
+    // ==================== UPLOAD DE IMAGENS ====================
+    function setupUpload() {
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadInput = document.getElementById('fileUpload');
 
-    function deleteImageFromFolder(folderId, imageId) {
-        if (!confirm('Deseja realmente excluir esta imagem?')) return;
+        if (!uploadBtn || !uploadInput) return;
 
-        const folder = folders.find(f => f.id === folderId);
-        if (!folder) return;
+        uploadBtn.addEventListener('click', () => uploadInput.click());
 
-        folder.files = folder.files.filter(img => img.id !== imageId);
-        saveFolders();
-        renderImagesInModal(folder);
-        renderFolders();
-    }
+        uploadInput.addEventListener('change', function() {
+            const files = this.files;
+            if (!files.length || !currentFolderId) return;
 
-    // Fechar modal da pasta
-    const folderModal = document.getElementById('folderModal');
-    if (folderModal) {
-        folderModal.addEventListener('click', (e) => {
-            if (e.target === folderModal) closeFolderModal();
+            const folder = folders.find(f => f.id === currentFolderId);
+            if (!folder) return;
+
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    alert(`❌ ${file.name} não é uma imagem!`);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    folder.files.push({
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        type: file.type,
+                        data: e.target.result,
+                        uploadedBy: currentUser
+                    });
+                    renderFiles(folder);
+                    localStorage.setItem(userFoldersKey, JSON.stringify(folders));
+                };
+                reader.readAsDataURL(file);
+            });
+
+            this.value = '';
         });
     }
 
-    // Inicialização
+    // Navegação
+    function goToHome() {
+        document.getElementById('pageTitle').textContent = 'Início';
+        document.getElementById('folderContent').classList.add('hidden');
+        document.getElementById('homeContent').classList.remove('hidden');
+        currentFolderId = null;
+    }
+
+    function showSettings() {
+        alert('⚙️ Configurações\n\nFuncionalidade em desenvolvimento.');
+    }
+
+    function logout() {
+        if (confirm('Deseja realmente sair?')) {
+            localStorage.removeItem('logado');
+            localStorage.removeItem('usuario');
+            window.location.href = 'index.html';
+        }
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
     renderFolders();
+    setupUpload();
+
+    // Botão voltar
+    document.getElementById('backToFolders').addEventListener('click', goToHome);
 }

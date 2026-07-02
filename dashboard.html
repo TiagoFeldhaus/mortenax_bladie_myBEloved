@@ -31,6 +31,7 @@
         <h1 id="pageTitle">Início</h1>
       </header>
 
+      <!-- Tela Inicial com Pastas -->
       <div class="content-area" id="homeContent">
         <h2>Bem-vindo de volta, <span id="usernameDisplay"></span>!</h2>
         
@@ -38,32 +39,16 @@
           <!-- Pastas serão inseridas via JavaScript -->
         </div>
       </div>
+
+      <!-- Conteúdo da Pasta Aberta (Upload e arquivos) -->
+      <div id="folderContent" class="folder-content hidden">
+        <button id="backToFolders">← Voltar para Pastas</button>
+        <button id="uploadBtn">📤 Fazer Upload de Imagens</button>
+        <input type="file" id="fileUpload" multiple accept="image/*" style="display:none;">
+        
+        <div id="filesContainer" class="files-grid"></div>
+      </div>
     </main>
-  </div>
-
-  <!-- ==================== MODAL DE PASTA ==================== -->
-  <div id="folderModal" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modalFolderTitle">Nome da Pasta</h2>
-        <button class="close-modal" onclick="closeFolderModal()">✕</button>
-      </div>
-      
-      <div class="modal-body">
-        <!-- Upload de imagens -->
-        <div class="upload-area">
-          <label for="imageUpload" class="upload-btn">
-            📤 Adicionar Imagens
-          </label>
-          <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
-        </div>
-
-        <!-- Grid de imagens -->
-        <div class="images-grid" id="imagesGrid">
-          <!-- Imagens carregadas via JavaScript -->
-        </div>
-      </div>
-    </div>
   </div>
 
   <script src="script.js"></script>

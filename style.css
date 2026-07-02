@@ -8,9 +8,9 @@ body {
   font-family: Arial, sans-serif;
 }
 
-/* ================= LOGIN / CADASTRO - CENTRALIZADO ================= */
+/* ================= LOGIN / CADASTRO ================= */
 body.login-page {
-  background: linear-gradient(135deg, #bd6565, #fe88c3);
+  background: linear-gradient(135deg, #eee7e7, #fe88c3);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -259,4 +259,309 @@ body.dashboard-page {
   h2 {
     font-size: 24px;
   }
+}
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.file-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.file-item:hover {
+    transform: scale(1.05);
+}
+
+.file-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+}
+
+#imageModal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Botão de Upload */
+#uploadBtn {
+    width: auto;
+    padding: 12px 24px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #fe88c3, #bd6565);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#uploadBtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(254, 136, 195, 0.45);
+}
+
+/* Botão Voltar */
+#backToFolders {
+    background: #f0c0c0;
+    color: #bd6565;
+    border: 2px solid #f0c0c0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 15px;
+}
+
+#backToFolders:hover {
+    background: #fe88c3;
+    color: white;
+    border-color: #fe88c3;
+    transform: translateY(-2px);
+}
+
+.dashboard-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+}
+
+
+/* ================= ÁREA DE PASTA ABERTA (UPLOAD) ================= */
+.folder-content {
+  padding: 25px;
+  display: block !important;
+  min-height: 300px;
+  background: #fff;
+}
+
+/* Barra de ações */
+.folder-content::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #f0c0c0;
+  margin-bottom: 15px;
+}
+
+.folder-content h1,
+.folder-content h2 {
+  color: #bd6565;
+  margin-bottom: 15px;
+}
+
+#backToFolders,
+#uploadBtn {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 8px 12px 25px 0 !important;
+  vertical-align: middle;
+  font-family: Arial, sans-serif;
+}
+
+/* Botão de Upload */
+#uploadBtn {
+    width: auto !important;
+    padding: 14px 28px !important;
+    background: linear-gradient(135deg, #fe88c3, #bd6565) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+    box-shadow: 0 4px 15px rgba(254, 136, 195, 0.3);
+    align-items: center;
+    gap: 10px;
+}
+
+#uploadBtn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px rgba(254, 136, 195, 0.45) !important;
+}
+
+/* Botão Voltar */
+#backToFolders {
+    background: #f8e8e8 !important;
+    color: #bd6565 !important;
+    border: 2px solid #f0c0c0 !important;
+    padding: 12px 22px !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+    font-size: 15px !important;
+}
+
+#backToFolders:hover {
+    background: #fe88c3 !important;
+    color: white !important;
+    border-color: #fe88c3 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Grid de arquivos */
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+#filesContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.file-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: white;
+}
+
+.file-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.file-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.file-item p {
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Modal */
+#imageModal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #222;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+    color: white;
+}
+/* Botão para Apagar Imagem */
+.file-item .delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.file-item .delete-btn:hover {
+    background: #dc3545;
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.5);
+}
+.file-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: white;
+    position: relative;
+}
+
+/* Botão para Renomear Imagem */
+.file-item .rename-btn {
+    position: absolute;
+    top: 8px;
+    right: 42px; /* ao lado do botão de apagar */
+    background: rgba(33, 150, 243, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.file-item .rename-btn:hover {
+    background: #2196f3;
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.5);
 }
